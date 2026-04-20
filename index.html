@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hajj 2026 Live Updates: Visa, Flights, Weather & Nusuk News | Wego Travel Blog</title>
+<meta name="description" content="Live coverage of Hajj 2026: real-time updates on visa rules, Nusuk, flight status, airport conditions in Jeddah and Madinah, weather advisories, and pilgrimage logistics." />
+<style>
+  :root {
+    --wego-green: #00B488;
+    --wego-dark: #0A2540;
+    --wego-red: #E63946;
+    --wego-amber: #F4A300;
+    --wego-blue: #1E88E5;
+    --ink: #1a1a1a;
+    --muted: #667085;
+    --line: #E4E7EC;
+    --bg: #F9FAFB;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  /* ===== Header / nav ===== */
+  .site-nav {
+    background: var(--wego-dark);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+  .site-nav .logo { font-weight: 700; letter-spacing: 0.5px; color: var(--wego-green); font-size: 18px; }
+  .site-nav nav a { color: #fff; text-decoration: none; margin-left: 18px; opacity: 0.85; }
+  .site-nav nav a:hover { opacity: 1; }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: linear-gradient(135deg, #0A2540 0%, #0E3A5F 100%);
+    color: #fff;
+    padding: 48px 24px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner { max-width: 960px; margin: 0 auto; }
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--wego-red);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #fff;
+    animation: pulse 1.4s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    font-weight: 800;
+  }
+  .hero .subhead {
+    font-size: 18px;
+    opacity: 0.88;
+    margin: 0 0 20px;
+    max-width: 720px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .hero-meta span strong { color: #fff; font-weight: 600; }
+
+  /* ===== Main grid ===== */
+  .wrap {
+    max-width: 1120px;
+    margin: 32px auto 0;
+    padding: 0 24px 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Status dashboard ===== */
+  .status-dashboard {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(10,37,64,0.08);
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid var(--line);
+  }
+  .status-dashboard h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .status-item {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--bg);
+    border-left: 4px solid var(--wego-green);
+  }
+  .status-item.warning { border-left-color: var(--wego-amber); }
+  .status-item.alert { border-left-color: var(--wego-red); }
+  .status-item .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .status-item .value { font-weight: 700; font-size: 15px; }
+  .status-item .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ===== Filter bar ===== */
+  .filter-bar {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .filter-bar .label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-right: 6px;
+    font-weight: 600;
+  }
+  .chip {
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .chip.active {
+    background: var(--wego-dark);
+    color: #fff;
+    border-color: var(--wego-dark);
+  }
+
+  /* ===== Live updates stream ===== */
+  .stream { display: flex; flex-direction: column; gap: 16px; }
+  .update {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(10,37,64,0.04);
+  }
+  .update.breaking { border-left: 5px solid var(--wego-red); }
+  .update.advisory { border-left: 5px solid var(--wego-amber); }
+  .update.flights { border-left: 5px solid var(--wego-blue); }
+  .update.visa { border-left: 5px solid var(--wego-green); }
+  .update.weather { border-left: 5px solid #8B5CF6; }
+
+  .update-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .tag.breaking { background: #FDECEE; color: var(--wego-red); }
+  .tag.advisory { background: #FEF5E4; color: var(--wego-amber); }
+  .tag.flights { background: #E4F1FB; color: var(--wego-blue); }
+  .tag.visa { background: #E2F6EF; color: var(--wego-green); }
+  .tag.weather { background: #F0EBFC; color: #8B5CF6; }
+
+  .timestamp {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .update h3 {
+    margin: 4px 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .update p { margin: 0 0 10px; color: #333; }
+  .update p:last-child { margin-bottom: 0; }
+  .update .source {
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    margin-top: 12px;
+  }
+  .update .source a { color: var(--wego-blue); text-decoration: none; }
+  .update ul { padding-left: 20px; margin: 8px 0; }
+  .update ul li { margin-bottom: 4px; }
+
+  /* Embedded CTA inside updates */
+  .inline-cta {
+    background: linear-gradient(90deg, #E2F6EF 0%, #F9FAFB 100%);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .inline-cta a {
+    background: var(--wego-green);
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* ===== Sidebar ===== */
+  aside { display: flex; flex-direction: column; gap: 20px; }
+  .side-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .side-card h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+  .side-card ul { list-style: none; padding: 0; margin: 0; }
+  .side-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .side-card ul li:last-child { border-bottom: none; }
+  .side-card a { color: var(--wego-dark); text-decoration: none; font-weight: 500; }
+  .side-card a:hover { color: var(--wego-green); }
+  .side-card .time { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+  .booking-card {
+    background: linear-gradient(135deg, var(--wego-green) 0%, #008E6A 100%);
+    color: #fff;
+    border: none;
+  }
+  .booking-card h3 { color: #fff; opacity: 0.9; }
+  .booking-card p { margin: 0 0 12px; font-size: 14px; opacity: 0.95; }
+  .booking-card a {
+    background: #fff;
+    color: var(--wego-green);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .days-countdown {
+    text-align: center;
+    padding: 20px;
+  }
+  .days-countdown .num {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--wego-dark);
+    line-height: 1;
+  }
+  .days-countdown .label {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ===== Related content footer ===== */
+  .related {
+    max-width: 1120px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+  }
+  .related h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .related-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .related-card h4 { margin: 0 0 6px; font-size: 15px; }
+  .related-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  footer {
+    max-width: 1120px;
+    margin: 40px auto;
+    padding: 20px 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top site nav (Wego styling placeholder) -->
+<div class="site-nav">
+  <div class="logo">wego</div>
+  <nav>
+    <a href="#">Flights</a>
+    <a href="#">Hotels</a>
+    <a href="#">Blog</a>
+    <a href="#">العربية</a>
+  </nav>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+    <h1>Hajj 2026 Live Updates: Visa, Flights, Weather &amp; Nusuk News</h1>
+    <p class="subhead">
+      Real-time coverage of the 1447 AH Hajj season. We're tracking visa policy, Nusuk platform changes,
+      flight status at Jeddah (JED) and Madinah (MED), airport crowding, weather advisories, and
+      official guidance from Saudi authorities — updated throughout Dhul-Hijjah.
+    </p>
+    <div class="hero-meta">
+      <span>Last updated: <strong>20 Apr 2026, 14:32 AST</strong></span>
+      <span>Coverage window: <strong>1 May – 20 Jun 2026</strong></span>
+      <span>Updates today: <strong>7</strong></span>
+      <span>By: <strong>Wego Editorial Team</strong></span>
+    </div>
+  </div>
+</section>
+
+<!-- Main content wrap -->
+<div class="wrap">
+
+  <main>
+    <!-- Status dashboard: at-a-glance snapshot -->
+    <section class="status-dashboard">
+      <h2>At-a-glance · Hajj 2026 status</h2>
+      <div class="status-grid">
+        <div class="status-item">
+          <div class="label">Jeddah (JED)</div>
+          <div class="value">Operational</div>
+          <div class="sub">Avg. wait 35 min</div>
+        </div>
+        <div class="status-item">
+          <div class="label">Madinah (MED)</div>
+          <div class="value">Operational</div>
+          <div class="sub">Avg. wait 20 min</div>
+        </div>
+        <div class="status-item warning">
+          <div class="label">Makkah weather</div>
+          <div class="value">42°C · High</div>
+          <div class="sub">Heat advisory in effect</div>
+        </div>
+        <div class="status-item">
+          <div class="label">Nusuk platform</div>
+          <div class="value">Online</div>
+          <div class="sub">Slot bookings open</div>
+        </div>
+        <div class="status-item">
+          <div class="label">Visa issuance</div>
+          <div class="value">Active</div>
+          <div class="sub">Deadline: 29 Apr 2026</div>
+        </div>
+        <div class="status-item alert">
+          <div class="label">Unauthorised pilgrims</div>
+          <div class="value">Crackdown active</div>
+          <div class="sub">SAR 100k fines in force</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter chips -->
+    <div class="filter-bar">
+      <span class="label">Filter:</span>
+      <button class="chip active">All updates</button>
+      <button class="chip">Visa &amp; Nusuk</button>
+      <button class="chip">Flights</button>
+      <button class="chip">Weather</button>
+      <button class="chip">Makkah &amp; Madinah</button>
+      <button class="chip">Advisories</button>
+    </div>
+
+    <!-- Live update stream -->
+    <div class="stream">
+
+      <article class="update breaking">
+        <div class="update-meta">
+          <span class="tag breaking">Breaking</span>
+          <span class="timestamp">20 Apr 2026 · 14:32 AST</span>
+        </div>
+        <h3>Saudi MoHU extends Hajj visa deadline by 72 hours</h3>
+        <p>
+          The Ministry of Hajj and Umrah has extended the final deadline for Hajj visa
+          applications from external pilgrims to <strong>2 May 2026, 23:59 AST</strong>,
+          citing high demand and technical load on the Nusuk platform over the weekend.
+        </p>
+        <p>
+          Pilgrims who began but did not complete their applications are being
+          contacted directly via the email registered on Nusuk. Fully paid packages are
+          unaffected.
+        </p>
+        <div class="inline-cta">
+          <span>Flights from Dubai, Cairo and Karachi to Jeddah from <strong>USD 420</strong> round-trip.</span>
+          <a href="#">Compare flights</a>
+        </div>
+        <div class="source">Source: <a href="#">Saudi Ministry of Hajj &amp; Umrah press release</a> · Verified by Wego Editorial</div>
+      </article>
+
+      <article class="update weather">
+        <div class="update-meta">
+          <span class="tag weather">Weather</span>
+          <span class="timestamp">20 Apr 2026 · 11:10 AST</span>
+        </div>
+        <h3>Heat advisory issued for Makkah: 42°C peak expected through the week</h3>
+        <p>
+          The Saudi National Centre for Meteorology has issued an orange-level heat
+          advisory for Makkah, Mina and Arafat. Daytime temperatures are forecast to
+          peak at <strong>42°C</strong> between 12:00 and 16:00 local time, with
+          overnight lows of 28°C.
+        </p>
+        <ul>
+          <li>Carry a refillable water bottle — free Zamzam refill stations are located at every 500m along the Mashaer routes.</li>
+          <li>Use a white, UPF-rated umbrella during daytime movement between sites.</li>
+          <li>Avoid walking between 12:00 and 15:00 where possible — use the Mashaer train.</li>
+        </ul>
+        <div class="source">Source: <a href="#">NCM Saudi Arabia</a> · Updated every 6 hours</div>
+      </article>
+
+      <article class="update flights">
+        <div class="update-meta">
+          <span class="tag flights">Flights</span>
+          <span class="timestamp">20 Apr 2026 · 08:45 AST</span>
+        </div>
+        <h3>Saudia adds 14 extra weekly flights from Jakarta and Kuala Lumpur to Jeddah</h3>
+        <p>
+          Saudia has confirmed <strong>14 additional weekly Hajj charter rotations</strong>
+          from Jakarta Soekarno–Hatta (CGK) and Kuala Lumpur (KUL) into Jeddah Hajj
+          Terminal, running from 5 May through 12 June 2026. Additional capacity from
+          Dhaka, Karachi and Lagos is expected to be announced this week.
+        </p>
+        <p>
+          Wego data shows average one-way fares from Southeast Asia to Jeddah have risen
+          roughly <strong>18% year-on-year</strong>, driven by demand and fuel surcharges.
+        </p>
+        <div class="inline-cta">
+          <span>Set a fare alert and we'll notify you when prices drop.</span>
+          <a href="#">Set alert</a>
+        </div>
+        <div class="source">Source: Saudia press office · Wego flight data</div>
+      </article>
+
+      <article class="update visa">
+        <div class="update-meta">
+          <span class="tag visa">Visa &amp; Nusuk</span>
+          <span class="timestamp">19 Apr 2026 · 19:20 AST</span>
+        </div>
+        <h3>Nusuk adds biometric step for all Hajj visa holders</h3>
+        <p>
+          The Nusuk platform now requires all Hajj visa holders to complete a
+          <strong>facial and fingerprint biometric capture</strong> at accredited centres
+          in their country of origin before departure. Pilgrims who have already paid for
+          a package do not need to reapply — only complete the biometric step.
+        </p>
+        <p>
+          A full list of accredited centres in 14 countries is available on the Nusuk
+          portal under "Biometric Appointments."
+        </p>
+        <div class="source">Source: <a href="#">Nusuk.sa announcement</a></div>
+      </article>
+
+      <article class="update advisory">
+        <div class="update-meta">
+          <span class="tag advisory">Advisory</span>
+          <span class="timestamp">19 Apr 2026 · 13:05 AST</span>
+        </div>
+        <h3>Saudi authorities reiterate: no Hajj without a Hajj visa</h3>
+        <p>
+          The Ministry of Interior has reiterated that performing Hajj on a
+          <strong>visit, tourist or Umrah visa is prohibited</strong> and will trigger
+          fines of up to <strong>SAR 100,000</strong> and a 10-year entry ban. Enforcement
+          checkpoints around Makkah become active from <strong>1 Dhul-Hijjah (17 May 2026)</strong>.
+        </p>
+        <p>
+          If you hold an Umrah visa, make sure you have exited Makkah before that date.
+          Our separate Umrah guide covers year-round rules.
+        </p>
+        <div class="source">Source: <a href="#">Saudi Ministry of Interior</a> · See also: <a href="#">Wego Umrah 2026 guide</a></div>
+      </article>
+
+      <article class="update flights">
+        <div class="update-meta">
+          <span class="tag flights">Flights</span>
+          <span class="timestamp">19 Apr 2026 · 09:00 AST</span>
+        </div>
+        <h3>Jeddah Hajj Terminal reopens after annual maintenance</h3>
+        <p>
+          King Abdulaziz International Airport's dedicated Hajj Terminal reopened this
+          morning after annual maintenance. Capacity is confirmed at
+          <strong>80,000 pilgrims per day</strong>, with dedicated arrival lanes from 18
+          countries. Average immigration processing time for arriving pilgrim groups is
+          currently around 35 minutes.
+        </p>
+        <div class="source">Source: GACA Saudi Arabia · KAIA operations update</div>
+      </article>
+
+      <article class="update">
+        <div class="update-meta">
+          <span class="tag" style="background:#EEF2F6;color:#475467;">Logistics</span>
+          <span class="timestamp">18 Apr 2026 · 16:42 AST</span>
+        </div>
+        <h3>Mashaer train timetable published for 1447 AH Hajj</h3>
+        <p>
+          The Al-Mashaer Al-Mugaddassah Metro (Mashaer train) will run on a
+          <strong>20-hour-per-day schedule</strong> between Arafat, Muzdalifah and Mina
+          from 8 Dhul-Hijjah (24 May) through 13 Dhul-Hijjah (29 May 2026). Trains will
+          depart from each of the three stations roughly every 4 minutes during peak
+          movement windows. Full timetable and zone map embedded below.
+        </p>
+        <div class="source">Source: Saudi Railway Company · Kidana Development</div>
+      </article>
+
+      <!-- load-more indicator -->
+      <div style="text-align:center; padding: 20px; color: var(--muted); font-size: 14px;">
+        Showing 7 of 142 updates since 1 March 2026 · <a href="#" style="color: var(--wego-green); font-weight: 600;">Load older updates</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Sidebar -->
+  <aside>
+
+    <div class="side-card days-countdown">
+      <div class="num">27</div>
+      <div class="label">Days to 1 Dhul-Hijjah 1447</div>
+    </div>
+
+    <div class="side-card booking-card">
+      <h3>Ready to book?</h3>
+      <p>Compare fares to Jeddah and Madinah across 1,000+ airlines on Wego.</p>
+      <a href="#">Search flights →</a>
+    </div>
+
+    <div class="side-card">
+      <h3>Most-read right now</h3>
+      <ul>
+        <li><a href="#">Hajj 2026 visa: step-by-step Nusuk application</a><span class="time">14,320 reads today</span></li>
+        <li><a href="#">Best time to fly to Jeddah for Hajj (cheapest days)</a><span class="time">9,104 reads today</span></li>
+        <li><a href="#">What to pack for Hajj: full checklist</a><span class="time">7,842 reads today</span></li>
+        <li><a href="#">Hajj 2026 package prices by country</a><span class="time">6,219 reads today</span></li>
+      </ul>
+    </div>
+
+    <div class="side-card">
+      <h3>Jump to</h3>
+      <ul>
+        <li><a href="#">Visa &amp; Nusuk updates</a></li>
+        <li><a href="#">Flights &amp; airport status</a></li>
+        <li><a href="#">Weather &amp; heat advisories</a></li>
+        <li><a href="#">Mashaer / transport</a></li>
+        <li><a href="#">Official sources &amp; hotlines</a></li>
+        <li><a href="#">Arabic version (rahhal.wego.com)</a></li>
+      </ul>
+    </div>
+
+    <div class="side-card">
+      <h3>Key dates · 1447 AH</h3>
+      <ul>
+        <li><strong>17 May 2026</strong><span class="time">1 Dhul-Hijjah — checkpoints active</span></li>
+        <li><strong>24 May 2026</strong><span class="time">8 Dhul-Hijjah — Yawm al-Tarwiyah</span></li>
+        <li><strong>25 May 2026</strong><span class="time">9 Dhul-Hijjah — Day of Arafat</span></li>
+        <li><strong>26 May 2026</strong><span class="time">10 Dhul-Hijjah — Eid al-Adha</span></li>
+        <li><strong>29 May 2026</strong><span class="time">13 Dhul-Hijjah — Hajj concludes</span></li>
+      </ul>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- Related evergreen content -->
+<section class="related">
+  <h2>More from Wego on Hajj 2026</h2>
+  <div class="related-grid">
+    <a class="related-card" href="#">
+      <h4>Hajj 2026 travel guide</h4>
+      <p>The complete evergreen guide — costs, packages, visa, what to expect.</p>
+    </a>
+    <a class="related-card" href="#">
+      <h4>Nusuk visa walkthrough</h4>
+      <p>Step-by-step application with screenshots, by country.</p>
+    </a>
+    <a class="related-card" href="#">
+      <h4>Makkah &amp; Madinah hotels</h4>
+      <p>Best areas to stay and how far they are from the Haram.</p>
+    </a>
+    <a class="related-card" href="#">
+      <h4>Umrah 2026 guide</h4>
+      <p>Year-round guidance — separate from Hajj rules.</p>
+    </a>
+  </div>
+</section>
+
+<footer>
+  © Wego · This live blog is updated continuously by the Wego Editorial Team. Information is cross-checked against official Saudi sources before publication. Figures and prices are indicative.
+</footer>
+
+</body>
+</html>
